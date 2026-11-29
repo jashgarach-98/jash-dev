@@ -59,6 +59,40 @@
     ]
   },
   {
+    "id": "budgeway",
+    "kind": "Android App",
+    "category": "personal",
+    "company": "Personal Project",
+    "title": "Budgeway — Budget & EMI Tracker",
+    "description": "Fast, privacy-focused offline-first personal expense, monthly budget, and loan EMI tracker for Android. Features an integrated calculator keypad for quick transaction logging, reducing-balance and flat-rate EMI schedules with part-prepayment simulation, real-time Daily Safe-to-Spend allowances, on-device due-date reminders, biometric/PIN app lock, AES-256 encrypted backups, and PDF/Excel statement exports—without requiring sign-ups or SMS permissions.",
+    "tags": ["Android", "Offline-First", "Expense & Budget", "EMI Manager", "AES-256 Backup", "PDF & Excel Export", "Biometric Lock"],
+    "color": "#0ea5e9",
+    "wide": true,
+    "links": [
+      {
+        "label": "Play Store",
+        "href": "https://play.google.com/store/apps/details?id=com.budgeway.expensetracker"
+      }
+    ]
+  },
+  {
+    "id": "mercoro",
+    "kind": "Android App",
+    "category": "personal",
+    "company": "Personal Project",
+    "title": "Mercoro — Shop Billing & Stock",
+    "description": "Complete offline-first POS billing, inventory management, party credit ledger, and item lending app built for retail shops, wholesalers, and service businesses. Supports barcode/QR scanning, GST/VAT tax-inclusive and exclusive invoicing in A4, A5, and 58mm/80mm thermal formats, Weighted Average Cost (WAC) stock tracking, customer/supplier ledgers, P&L analytics, 22 languages (including RTL), SQLCipher local encryption, and AES-256-GCM portable backups.",
+    "tags": ["Android", "Offline POS", "Inventory & Stock", "GST/VAT Invoicing", "Thermal Printing", "SQLCipher", "Offline-First"],
+    "color": "#f97316",
+    "wide": true,
+    "links": [
+      {
+        "label": "Play Store",
+        "href": "https://play.google.com/store/apps/details?id=com.mercoro.businessbilling"
+      }
+    ]
+  },
+  {
     "id": "grafterr-pos",
     "kind": "Flutter App",
     "category": "fininfocom",

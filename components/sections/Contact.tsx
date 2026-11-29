@@ -109,7 +109,7 @@ const socialLinks = [
   },
   {
     label: "Instagram",
-    href: "https://www.instagram.com/jashgarach.ai/",
+    href: "https://www.instagram.com/jashgarach.drives/",
     icon: Instagram,
   },
   {
