@@ -1,5 +1,71 @@
 [
   {
+    "slug": "advanced-architectural-patterns-in-building-r",
+    "title": "Advanced Architectural Patterns in Building Resilient Offline-First Mobile Architectures with Kotlin Coroutines and Room",
+    "description": "A practical architectural breakdown of Advanced Architectural Patterns in Building Resilient Offline-First Mobile Architectures with Kotlin Coroutines and Room for mobile developers building production-ready apps.",
+    "coverImage": {
+      "src": "/blog/advanced-architectural-patterns-in-building-r.jpg",
+      "alt": "Advanced Architectural Patterns in Building Resilient Offline-First Mobile Architectures with Kotlin Coroutines and Room — cover illustration",
+      "caption": "A practical architectural breakdown of Advanced Architectural Patterns in Building Resilient Offline-First Mobile Architectures with Kotlin Coroutines and Room for mobile developers building production-ready apps."
+    },
+    "date": "2026-12-08",
+    "publishedLabel": "December 8, 2026",
+    "readingTime": "5 min read",
+    "category": "Android / Kotlin",
+    "tags": [
+      "Android",
+      "Kotlin",
+      "Room DB",
+      "Coroutines",
+      "Offline-First"
+    ],
+    "accent": "#38bdf8",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Modern mobile development moves fast, but the underlying challenge remains consistent: how to write software that stays performant, clear, and easy to maintain as product requirements evolve. Today we explore practical strategies for Advanced Architectural Patterns in Building Resilient Offline-First Mobile Architectures with Kotlin Coroutines and Room."
+      },
+      {
+        "type": "heading",
+        "text": "The Architectural Core"
+      },
+      {
+        "type": "paragraph",
+        "text": "When architecting mobile applications at scale, separating concerns between state, business logic, and UI rendering is the most reliable way to avoid brittle regressions. Here is how clean design patterns clarify real-world implementation."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Explicit state modeling with immutable data structures.",
+          "Clear boundaries between data retrieval and UI consumption.",
+          "Continuous testing across isolated units and integrated flows."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Great code is not code that is clever; it is code that is predictable and painless to change six months later."
+      },
+      {
+        "type": "heading",
+        "text": "Summary & Practical Advice"
+      },
+      {
+        "type": "paragraph",
+        "text": "By focusing on predictable state and decoupled architecture, you insulate your codebase against platform shifts while delivering a noticeably faster experience to end users."
+      }
+    ],
+    "references": [
+      {
+        "label": "Android Developers Official Guides",
+        "href": "https://developer.android.com"
+      },
+      {
+        "label": "Flutter Documentation",
+        "href": "https://docs.flutter.dev"
+      }
+    ]
+  },
+  {
     "slug": "deep-dive-benchmarks-compose-multiplatform-in",
     "title": "Deep Dive & Benchmarks: Compose Multiplatform in Production: Sharing UI and Business Logic across Android and iOS",
     "description": "A practical architectural breakdown of Deep Dive & Benchmarks: Compose Multiplatform in Production: Sharing UI and Business Logic across Android and iOS for mobile developers building production-ready apps.",
