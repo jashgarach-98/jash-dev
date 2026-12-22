@@ -2,362 +2,244 @@
 @tailwind components;
 @tailwind utilities;
 
-
-/* ─── CSS Custom Properties ───────────────────────────────────────────── */
+/* ─── Design tokens ──────────────────────────────────────────────────────
+   Stored as RGB channels so Tailwind opacity modifiers work (bg-accent/10).
+   Light: warm paper and ink. Dark: soft black, never pure #000.
+   One accent — vermilion — used sparingly for links and emphasis. */
 :root {
-  /* Dark mode (default) */
-  --background: #050505;
-  --foreground: #ededed;
-  --accent: #e1ff00;
-  --accent-muted: rgba(225, 255, 0, 0.12);
-  --surface: #111111;
-  --border: rgba(237, 237, 237, 0.08);
-
-  --font-sora: "Sora", system-ui, sans-serif;
-  --font-instrument: "Instrument Sans", system-ui, sans-serif;
-
-  --cursor-size: 10px;
-  --cursor-border: 36px;
-  --cursor-ring-border: rgba(237, 237, 237, 0.65);
-  --cursor-ring-bg: rgba(237, 237, 237, 0.03);
-  --cursor-ring-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
-  --cursor-ring-hover-bg: rgba(225, 255, 0, 0.12);
-  --cursor-ring-hover-shadow: 0 0 18px rgba(225, 255, 0, 0.4);
-
-  /* Lockscreen tokens (Dark Mode default) */
-  --lockscreen-bg: radial-gradient(ellipse 75% 55% at 50% 25%, rgba(225, 255, 0, 0.07) 0%, rgba(225, 255, 0, 0.015) 40%, transparent 75%), #050505;
-  --lockscreen-card-shadow: 0 8px 30px rgba(0, 0, 0, 0.65);
-  --lockscreen-card-hover: #161616;
-  --lockscreen-track-shadow: 0 8px 30px rgba(0, 0, 0, 0.8), inset 0 1px 1px rgba(255, 255, 255, 0.08);
-  --lockscreen-clock-drop-shadow: drop-shadow(0 4px 30px rgba(0, 0, 0, 0.9));
+  color-scheme: light;
+  --c-background: 246 244 239;
+  --c-surface: 253 252 249;
+  --c-foreground: 22 24 27;
+  --c-muted: 92 95 102;
+  --c-border: 220 216 207;
+  --c-accent: 181 56 20;
+  --c-accent-contrast: 255 255 255;
 }
 
-.light {
-  --background: #f4f4f5;
-  --foreground: #171717;
-  --accent: #4f46e5;
-  --accent-muted: rgba(79, 70, 229, 0.1);
-  --surface: #ffffff;
-  --border: rgba(23, 23, 23, 0.08);
-
-  --cursor-ring-border: rgba(23, 23, 23, 0.5);
-  --cursor-ring-bg: rgba(79, 70, 229, 0.04);
-  --cursor-ring-shadow: 0 0 8px rgba(0, 0, 0, 0.12);
-  --cursor-ring-hover-bg: rgba(79, 70, 229, 0.12);
-  --cursor-ring-hover-shadow: 0 0 18px rgba(79, 70, 229, 0.35);
-
-  /* Lockscreen tokens (Light Mode) */
-  --lockscreen-bg: radial-gradient(ellipse 80% 55% at 50% 20%, rgba(79, 70, 229, 0.08) 0%, rgba(79, 70, 229, 0.02) 40%, transparent 75%), linear-gradient(180deg, #f8f9fc 0%, #edf1f7 100%);
-  --lockscreen-card-shadow: 0 4px 20px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
-  --lockscreen-card-hover: rgba(255, 255, 255, 0.98);
-  --lockscreen-track-shadow: 0 4px 24px rgba(0, 0, 0, 0.06), inset 0 1px 1px rgba(255, 255, 255, 0.8);
-  --lockscreen-clock-drop-shadow: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.06));
+.dark {
+  color-scheme: dark;
+  --c-background: 15 16 18;
+  --c-surface: 23 25 28;
+  --c-foreground: 236 233 227;
+  --c-muted: 162 161 156;
+  --c-border: 43 45 49;
+  --c-accent: 255 138 97;
+  --c-accent-contrast: 24 12 6;
 }
 
-/* ─── Base Reset & Body ───────────────────────────────────────────────── */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+@layer base {
+  html {
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
 
-html {
-  scroll-behavior: smooth;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
 
-body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sora);
-  line-height: 1.6;
-  overflow-x: hidden;
-  @apply transition-colors duration-500 ease-in-out;
-}
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    font-size: 1rem;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+  }
 
-/* Hide native cursor only on pointer devices when custom cursor is active */
-@media (pointer: fine) {
-  html.has-custom-cursor,
-  html.has-custom-cursor *,
-  html.has-custom-cursor *::before,
-  html.has-custom-cursor *::after {
-    cursor: none !important;
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: rgb(var(--c-accent) / 0.22);
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--c-accent));
+    outline-offset: 3px;
+    border-radius: 2px;
   }
 }
 
-/* ─── High-Performance Custom Cursor ─────────────────────────────────── */
-.custom-cursor-ring {
-  width: 34px;
-  height: 34px;
-  border-width: 2px;
-  border-style: solid;
-  border-color: var(--cursor-ring-border);
-  background-color: var(--cursor-ring-bg);
-  box-shadow: var(--cursor-ring-shadow);
-  transform: scale(1);
-  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.18s ease-out,
-              background-color 0.18s ease-out,
-              box-shadow 0.18s ease-out;
-  will-change: transform;
-}
-
-.custom-cursor-ring.is-hovering {
-  border-color: var(--accent);
-  background-color: var(--cursor-ring-hover-bg);
-  box-shadow: var(--cursor-ring-hover-shadow);
-  transform: scale(1.353); /* 34px * 1.353 ≈ 46px */
-}
-
-.custom-cursor-ring.is-clicking {
-  transform: scale(0.82); /* 34px * 0.82 ≈ 28px */
-}
-
-.custom-cursor-ring.is-hovering.is-clicking {
-  transform: scale(1.1);
-}
-
-.custom-cursor-dot {
-  width: 6px;
-  height: 6px;
-  background-color: var(--accent);
-  box-shadow: 0 0 8px var(--accent);
-  transform: scale(1);
-  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform;
-}
-
-.custom-cursor-dot.is-hovering {
-  transform: scale(1.25);
-}
-
-.custom-cursor-dot.is-clicking {
-  transform: scale(0.75);
-}
-
-.custom-cursor-dot.is-hovering.is-clicking {
-  transform: scale(0.95);
-}
-
-/* ─── Custom Scrollbar ────────────────────────────────────────────────── */
-::-webkit-scrollbar {
-  width: 4px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--background);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--accent);
-  border-radius: 99px;
-}
-
-/* ─── Selection ───────────────────────────────────────────────────────── */
-::selection {
-  background: var(--accent);
-  color: var(--background);
-}
-
-/* ─── Typography ──────────────────────────────────────────────────────── */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-sora);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-  color: var(--foreground);
-  @apply transition-colors duration-500;
-}
-
-p {
-  text-wrap: pretty;
-  @apply transition-colors duration-500;
-}
-
-/* ─── Focus visible ───────────────────────────────────────────────────── */
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-/* ─── Animated Border Input (used in Contact) ────────────────────────── */
-.animated-input {
-  background: transparent;
-  border: none;
-  border-bottom: 1px solid var(--border);
-  color: var(--foreground);
-  font-family: var(--font-sora);
-  font-size: 1rem;
-  padding: 0.75rem 0;
-  width: 100%;
-  outline: none;
-  position: relative;
-  transition: border-color 0.3s ease;
-}
-
-.animated-input-wrapper {
-  position: relative;
-}
-
-.animated-input-wrapper::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background: var(--accent);
-  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.animated-input-wrapper:focus-within::after {
-  width: 100%;
-}
-
-/* ─── Gradient Blob ───────────────────────────────────────────────────── */
-.gradient-blob {
-  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
-  filter: blur(80px);
-  opacity: 0.35;
-  animation: blob 8s ease-in-out infinite;
-  pointer-events: none;
-}
-
-/* ─── Marquee ─────────────────────────────────────────────────────────── */
-.marquee-track {
-  display: flex;
-  gap: 2rem;
-  animation: marquee 30s linear infinite;
-  width: max-content;
-  will-change: transform;
-}
-
-.marquee-track:hover {
-  animation-play-state: paused;
-}
-
-/* ─── Section tag utility ─────────────────────────────────────────────── */
-.section-tag {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent);
-  border: 1px solid var(--accent-muted);
-  padding: 0.25rem 0.75rem;
-  border-radius: 99px;
-  background: var(--accent-muted);
-  margin-bottom: 1rem;
-  font-family: var(--font-instrument);
-  @apply transition-colors duration-500;
-}
-
-/* ─── Noise Overlay (Adds film grain on hero) ────────────────────────── */
-.noise-overlay {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 200;
-  opacity: 0.025;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-}
-
-/* ─── Glassmorphism utility ───────────────────────────────────────────── */
-.glass {
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  background: rgba(5, 5, 5, 0.7);
-  border-bottom: 1px solid var(--border);
-}
-
-.light .glass {
-  background: rgba(244, 244, 245, 0.7);
-}
-
-/* ─── Skip-to-content ─────────────────────────────────────────────────── */
-.skip-link {
-  position: absolute;
-  left: -9999px;
-  top: auto;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-}
-
-.skip-link:focus {
-  left: 1rem;
-  top: 1rem;
-  width: auto;
-  height: auto;
-  padding: 0.5rem 1rem;
-  background: var(--accent);
-  color: var(--background);
-  border-radius: 6px;
-  z-index: 9999;
-}
-
-/* ─── iOS Slide to Unlock Shimmer Effect ────────────────────────────────── */
-@keyframes slide-shimmer {
-  0% {
-    background-position: -150% 0;
+@layer components {
+  .page {
+    @apply mx-auto w-full max-w-page px-5 sm:px-8 lg:px-12;
   }
-  100% {
-    background-position: 150% 0;
+
+  /* Display type — Fraunces, set tight. */
+  .display {
+    @apply font-display font-normal;
+    letter-spacing: -0.022em;
+    line-height: 1.04;
+  }
+
+  .h1 {
+    @apply display;
+    font-size: clamp(2.375rem, 1.45rem + 4.1vw, 4.75rem);
+  }
+
+  .h2 {
+    @apply display;
+    font-size: clamp(1.875rem, 1.35rem + 2.3vw, 3.25rem);
+    line-height: 1.08;
+  }
+
+  .h3 {
+    @apply display;
+    font-size: clamp(1.5rem, 1.25rem + 1.1vw, 2.125rem);
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+  }
+
+  .lead {
+    @apply text-muted;
+    font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+    line-height: 1.55;
+  }
+
+  /* Small uppercase mono label used for section numbers, dates, metadata. */
+  .label {
+    @apply font-mono uppercase text-muted;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+  }
+
+  .section {
+    @apply border-t border-border py-16 md:py-24 lg:py-28;
+  }
+
+  /* Text link with an underline that sharpens on hover. */
+  .link {
+    @apply underline decoration-border decoration-1 underline-offset-4 transition-colors duration-200;
+  }
+
+  .link:hover {
+    @apply text-accent decoration-accent;
+  }
+
+  .btn {
+    @apply inline-flex h-12 items-center justify-center gap-2 rounded-[3px] border px-5 text-[0.9375rem] font-medium transition-colors duration-200;
+  }
+
+  .btn-primary {
+    @apply btn border-foreground bg-foreground text-background;
+  }
+
+  .btn-primary:hover {
+    @apply border-accent bg-accent text-accent-contrast;
+  }
+
+  .btn-secondary {
+    @apply btn border-border bg-transparent text-foreground;
+  }
+
+  .btn-secondary:hover {
+    @apply border-foreground;
+  }
+
+  .field {
+    @apply block w-full rounded-[3px] border border-border bg-surface px-3.5 py-3 text-base text-foreground transition-colors duration-200;
+  }
+
+  .field::placeholder {
+    color: rgb(var(--c-muted) / 0.75);
+  }
+
+  .field:hover {
+    border-color: rgb(var(--c-muted) / 0.6);
+  }
+
+  .field:focus {
+    @apply border-foreground;
+    outline: none;
+    box-shadow: 0 0 0 3px rgb(var(--c-accent) / 0.25);
+  }
+
+  .field[aria-invalid="true"] {
+    @apply border-accent;
+  }
+
+  .skip-link {
+    @apply fixed print:hidden left-4 top-4 z-[100] -translate-y-20 rounded-[3px] bg-foreground px-4 py-2 text-sm font-medium text-background;
+  }
+
+  .skip-link:focus {
+    @apply translate-y-0;
+  }
+
+  /* Arrow that nudges on hover of its parent link. */
+  .arrow {
+    @apply inline-block transition-transform duration-200 ease-out;
+  }
+
+  a:hover > .arrow,
+  a:hover .arrow-target {
+    transform: translate(2px, -2px);
   }
 }
 
-.slide-shimmer-text {
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.32) 0%,
-    rgba(255, 255, 255, 0.45) 30%,
-    rgba(255, 255, 255, 1) 50%,
-    rgba(255, 255, 255, 0.45) 70%,
-    rgba(255, 255, 255, 0.32) 100%
-  );
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  animation: slide-shimmer 2.4s ease-in-out infinite;
-  display: inline-flex;
-  align-items: center;
+/* ─── Motion ─────────────────────────────────────────────────────────────
+   Below-the-fold blocks ease in as they enter the viewport. Pure CSS
+   (scroll-driven animation), so it costs no JavaScript; browsers without
+   support, and anyone who prefers reduced motion, simply see the content. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 26%;
+    }
+
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  }
 }
 
-.light .slide-shimmer-text {
-  background: linear-gradient(
-    90deg,
-    rgba(23, 23, 23, 0.35) 0%,
-    rgba(23, 23, 23, 0.55) 30%,
-    rgba(23, 23, 23, 0.95) 50%,
-    rgba(23, 23, 23, 0.55) 70%,
-    rgba(23, 23, 23, 0.35) 100%
-  );
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
-/* ─── iOS Lock Screen Background ─────────────────────────────────────────── */
-.lockscreen-overlay {
-  background: var(--lockscreen-bg);
-}
+@media print {
+  :root,
+  .dark {
+    --c-background: 255 255 255;
+    --c-surface: 255 255 255;
+    --c-foreground: 0 0 0;
+    --c-muted: 70 70 70;
+    --c-border: 200 200 200;
+    --c-accent: 0 0 0;
+  }
 
-.lockscreen-card:hover {
-  background-color: var(--lockscreen-card-hover) !important;
-}
+  /* Everything is sized in rem, so this scales the whole résumé for paper. */
+  html {
+    font-size: 11.5px;
+  }
 
+  @page {
+    size: A4;
+    margin: 14mm 16mm;
+  }
+}

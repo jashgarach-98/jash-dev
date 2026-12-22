@@ -1,101 +1,101 @@
 import type { Metadata, Viewport } from "next";
-import { Sora, Instrument_Sans } from "next/font/google";
-import { ThemeProvider } from "next-themes";
+import { Fraunces, Geist, JetBrains_Mono } from "next/font/google";
+import { asset, ogImage, profile, siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const sora = Sora({
+// Three variable fonts, Latin subset only. The mono face is used for small
+// labels, so it is not preloaded.
+const display = Fraunces({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-  variable: "--font-sora",
+  axes: ["opsz"],
+  variable: "--font-display",
   display: "swap",
 });
 
-const instrumentSans = Instrument_Sans({
+const sans = Geist({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-instrument",
+  variable: "--font-sans",
   display: "swap",
 });
 
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? (process.env.GITHUB_ACTIONS === "true" ? "/jash-dev" : "");
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+  preload: false,
+});
+
+const title = `${profile.name} — ${profile.role}, ${profile.focus}`;
 
 export const metadata: Metadata = {
-  title: "Jash Garach | Android & Flutter Developer",
-  description:
-    "Jash Garach is an Android and Flutter developer with 5+ years building high-performance mobile experiences for consumer and hospitality products.",
+  metadataBase: new URL(`${siteUrl}/`),
+  title: { default: title, template: `%s — ${profile.name}` },
+  description: profile.description,
   keywords: [
+    "Jash Garach",
+    "Software Engineer",
     "Android Developer",
     "Flutter Developer",
     "Kotlin",
+    "Java",
+    "Dart",
     "Jetpack Compose",
-    "Mobile Development",
-    "Hospitality Tech",
-    "Jash Garach",
+    "Mobile Application Architect",
+    "Hyderabad",
   ],
-  authors: [{ name: "Jash Garach" }],
-  creator: "Jash Garach",
+  authors: [{ name: profile.name, url: `${siteUrl}/` }],
+  creator: profile.name,
+  alternates: { canonical: "./" },
   openGraph: {
     type: "website",
     locale: "en_US",
-    title: "Jash Garach | Android & Flutter Developer",
-    description:
-      "Building mobile products that stay fast, clear, and dependable in the real world.",
-    siteName: "Jash Garach Portfolio",
+    url: "./",
+    siteName: profile.name,
+    title,
+    description: profile.description,
+    images: [{ ...ogImage, alt: title }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jash Garach | Android & Flutter Developer",
-    description:
-      "Building mobile products that stay fast, clear, and dependable in the real world.",
+    title,
+    description: profile.description,
+    images: [ogImage.url],
   },
   icons: {
     icon: [
-      { url: `${basePath}/assets/favicon-32.png`, sizes: "32x32", type: "image/png" },
-      { url: `${basePath}/assets/favicon-192.png`, sizes: "192x192", type: "image/png" },
+      { url: asset("/assets/icon.svg"), type: "image/svg+xml" },
+      { url: asset("/assets/favicon-32.png"), sizes: "32x32", type: "image/png" },
+      { url: asset("/assets/favicon-192.png"), sizes: "192x192", type: "image/png" },
     ],
-    apple: [{ url: `${basePath}/assets/apple-touch-icon.png`, sizes: "180x180" }],
-    shortcut: [`${basePath}/assets/favicon-32.png`],
+    apple: [{ url: asset("/assets/apple-touch-icon.png"), sizes: "180x180" }],
   },
+  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#050505" },
-    { media: "(prefers-color-scheme: light)", color: "#f4f4f5" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f4ef" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f1012" },
   ],
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+// Runs before first paint: apply the saved theme, or the system preference.
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.classList.toggle("dark",d)}catch(e){}})()`;
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`${sora.variable} ${instrumentSans.variable}`}
+      className={`${display.variable} ${sans.variable} ${mono.variable}`}
     >
-      <body>
-        {/* Skip to content for accessibility */}
-        <a className="skip-link" href="#main">
-          Skip to content
-        </a>
-
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem={false}
-          disableTransitionOnChange={false}
-        >
-          {/* Film grain overlay */}
-          <div className="noise-overlay" aria-hidden="true" />
-          {children}
-        </ThemeProvider>
-      </body>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }

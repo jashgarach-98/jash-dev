@@ -6,19 +6,18 @@
     "dev": "next dev --webpack",
     "build": "next build && node scripts/post-build.mjs",
     "start": "next start",
-    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "images": "node scripts/build-images.mjs && node scripts/build-brand-assets.mjs",
+    "resume:pdf": "node scripts/build-resume-pdf.mjs",
     "generate:blog": "node scripts/generate-daily-post.mjs",
     "test:blog": "node scripts/generate-daily-post.mjs --dry-run"
   },
   "dependencies": {
-    "clsx": "^2.1.1",
     "framer-motion": "^11.3.19",
     "lucide-react": "^0.408.0",
     "next": "^16.3.5",
-    "next-themes": "^0.3.0",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "tailwind-merge": "^2.4.0"
+    "react-dom": "^18.3.1"
   },
   "devDependencies": {
     "@types/node": "^20",
@@ -28,6 +27,7 @@
     "eslint": "^8",
     "eslint-config-next": "14.2.5",
     "postcss": "^8.4.39",
+    "sharp": "^0.35.6",
     "tailwindcss": "^3.4.6",
     "typescript": "^5"
   }

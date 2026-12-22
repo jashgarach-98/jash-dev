@@ -52,8 +52,23 @@ export function getPostBySlug(slug: string): Post | undefined {
   return posts.find((post) => post.slug === slug);
 }
 
-export function getAssetPath(path: string): string {
-  const prefix = process.env.NEXT_PUBLIC_BASE_PATH ?? (process.env.GITHUB_ACTIONS === "true" ? "/jash-dev" : "");
-  return path.startsWith("/") ? `${prefix}${path}` : `${prefix}/${path}`;
-}
+/** The fields the blog index needs — keeps article bodies out of the client bundle. */
+export type PostSummary = Pick<
+  Post,
+  "slug" | "title" | "description" | "date" | "publishedLabel" | "readingTime" | "category" | "tags"
+>;
 
+export function getPostSummaries(): PostSummary[] {
+  return getAllPosts().map(
+    ({ slug, title, description, date, publishedLabel, readingTime, category, tags }) => ({
+      slug,
+      title,
+      description,
+      date,
+      publishedLabel,
+      readingTime,
+      category,
+      tags,
+    }),
+  );
+}

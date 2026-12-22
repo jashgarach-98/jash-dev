@@ -1,47 +1,32 @@
 import type { Config } from "tailwindcss";
 
+/** Colors are stored as RGB channels in globals.css so opacity modifiers work. */
+const token = (name: string) => `rgb(var(--c-${name}) / <alpha-value>)`;
+
 const config: Config = {
   darkMode: "class",
-  content: [
-    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./app/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+  content: ["./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
-        accent: "var(--accent)",
-        "accent-muted": "var(--accent-muted)",
-        surface: "var(--surface)",
-        border: "var(--border)",
+        background: token("background"),
+        foreground: token("foreground"),
+        surface: token("surface"),
+        muted: token("muted"),
+        border: token("border"),
+        accent: token("accent"),
+        "accent-contrast": token("accent-contrast"),
       },
       fontFamily: {
-        sans: ["var(--font-sora)", "system-ui", "sans-serif"],
-        mono: ["var(--font-instrument)", "monospace"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "Georgia", "serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
-      animation: {
-        marquee: "marquee 30s linear infinite",
-        "spin-slow": "spin 20s linear infinite",
-        blob: "blob 8s ease-in-out infinite",
-      },
-      keyframes: {
-        marquee: {
-          "0%": { transform: "translateX(0%)" },
-          "100%": { transform: "translateX(-50%)" },
-        },
-        blob: {
-          "0%, 100%": { borderRadius: "60% 40% 30% 70% / 60% 30% 70% 40%" },
-          "50%": { borderRadius: "30% 60% 70% 40% / 50% 60% 30% 60%" },
-        },
-      },
-      backgroundImage: {
-        "radial-accent":
-          "radial-gradient(circle at center, var(--accent) 0%, transparent 70%)",
+      maxWidth: {
+        page: "76rem",
       },
       transitionTimingFunction: {
-        "expo-out": "cubic-bezier(0.16, 1, 0.3, 1)",
+        out: "cubic-bezier(0.22, 1, 0.36, 1)",
       },
     },
   },

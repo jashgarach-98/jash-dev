@@ -6,7 +6,15 @@
     "company": "Personal Project",
     "title": "Aivista — Smart Photo Gallery & Editor",
     "description": "Modern, privacy-focused Android media gallery, non-destructive photo editor, and encrypted vault built with Kotlin, Jetpack Compose, and Material Design 3. Features chronological timelines, story-style memories, a complete editing studio with filters and fine-tuning adjustments, Android Keystore file encryption, a smart duplicate cleaner, and collage maker.",
-    "tags": ["Android", "Kotlin", "Jetpack Compose", "Material Design 3", "Photo Editor", "Android Keystore", "Offline-First"],
+    "tags": [
+      "Android",
+      "Kotlin",
+      "Jetpack Compose",
+      "Material Design 3",
+      "Photo Editor",
+      "Android Keystore",
+      "Offline-First"
+    ],
     "color": "#f43f5e",
     "wide": true,
     "links": [
@@ -14,7 +22,22 @@
         "label": "Play Store",
         "href": "https://play.google.com/store/apps/details?id=com.aivista.smartgallery.photoeditor"
       }
-    ]
+    ],
+    "platform": "Android",
+    "problem": "A photo gallery that keeps your library on the device: browsing, editing and a private vault without handing anything to a cloud account.",
+    "highlights": [
+      "Chronological timeline with story-style memories",
+      "Non-destructive editing studio with filters and fine-tuning",
+      "Vault encrypted on device through the Android Keystore",
+      "Duplicate cleaner and collage maker"
+    ],
+    "stack": [
+      "Kotlin",
+      "Jetpack Compose",
+      "Material Design 3",
+      "Android Keystore"
+    ],
+    "role": "Designed, built and published independently."
   },
   {
     "id": "notiva",
@@ -23,7 +46,14 @@
     "company": "Personal Project",
     "title": "Notiva — Simple Notes, Your Way",
     "description": "Minimal, offline-first notes app engineered with Kotlin, Jetpack Compose, and Clean Architecture. Delivers a distraction-free writing experience with Realm local storage, quick search, pinning, archiving, dark mode, and adaptive layouts for phones, foldables, and tablets.",
-    "tags": ["Android", "Kotlin", "Jetpack Compose", "Clean Architecture", "Realm DB", "Offline-First"],
+    "tags": [
+      "Android",
+      "Kotlin",
+      "Jetpack Compose",
+      "Clean Architecture",
+      "Realm DB",
+      "Offline-First"
+    ],
     "color": "#8b5cf6",
     "wide": true,
     "links": [
@@ -31,7 +61,22 @@
         "label": "Play Store",
         "href": "https://play.google.com/store/apps/details?id=com.studio.quicknotes"
       }
-    ]
+    ],
+    "platform": "Android",
+    "problem": "Note-taking without the clutter: a quiet writing space that works fully offline and adapts to whatever screen it is on.",
+    "highlights": [
+      "Local-first storage on Realm",
+      "Quick search, pinning and archiving",
+      "Adaptive layouts for phones, foldables and tablets",
+      "Dark mode throughout"
+    ],
+    "stack": [
+      "Kotlin",
+      "Jetpack Compose",
+      "Clean Architecture",
+      "Realm"
+    ],
+    "role": "Designed, built and published independently."
   },
   {
     "id": "field-pro-plus",
@@ -40,7 +85,12 @@
     "company": "Personal Project",
     "title": "Field Pro Plus",
     "description": "Smart HR and attendance management platform built with Flutter. Empowers teams with live employee tracking, automated payroll calculations, shift and overtime scheduling, and real-time operational reports.",
-    "tags": ["Flutter", "HR & Payroll", "Live Tracking", "Cross-Platform"],
+    "tags": [
+      "Flutter",
+      "HR & Payroll",
+      "Live Tracking",
+      "Cross-Platform"
+    ],
     "color": "#10b981",
     "wide": true,
     "links": [
@@ -56,7 +106,20 @@
         "label": "Website",
         "href": "https://fieldproplus.in"
       }
-    ]
+    ],
+    "platform": "Android · iOS",
+    "problem": "Attendance, payroll and field-staff tracking usually live in separate tools. Field Pro Plus puts them in one app for the whole team.",
+    "highlights": [
+      "Live employee tracking",
+      "Automated payroll calculations",
+      "Shift and overtime scheduling",
+      "Real-time operational reports"
+    ],
+    "stack": [
+      "Flutter",
+      "Dart"
+    ],
+    "role": "Built as an independent project."
   },
   {
     "id": "budgeway",
@@ -65,7 +128,15 @@
     "company": "Personal Project",
     "title": "Budgeway — Budget & EMI Tracker",
     "description": "Fast, privacy-focused offline-first personal expense, monthly budget, and loan EMI tracker for Android. Features an integrated calculator keypad for quick transaction logging, reducing-balance and flat-rate EMI schedules with part-prepayment simulation, real-time Daily Safe-to-Spend allowances, on-device due-date reminders, biometric/PIN app lock, AES-256 encrypted backups, and PDF/Excel statement exports—without requiring sign-ups or SMS permissions.",
-    "tags": ["Android", "Offline-First", "Expense & Budget", "EMI Manager", "AES-256 Backup", "PDF & Excel Export", "Biometric Lock"],
+    "tags": [
+      "Android",
+      "Offline-First",
+      "Expense & Budget",
+      "EMI Manager",
+      "AES-256 Backup",
+      "PDF & Excel Export",
+      "Biometric Lock"
+    ],
     "color": "#0ea5e9",
     "wide": true,
     "links": [
@@ -73,7 +144,22 @@
         "label": "Play Store",
         "href": "https://play.google.com/store/apps/details?id=com.budgeway.expensetracker"
       }
-    ]
+    ],
+    "platform": "Android",
+    "problem": "Tracking spending and loans should not require an account or access to your SMS inbox. Budgeway does it all on the device.",
+    "highlights": [
+      "Calculator keypad for fast transaction entry",
+      "Reducing-balance and flat-rate EMI schedules with part-prepayment simulation",
+      "Daily Safe-to-Spend allowance, updated in real time",
+      "Biometric or PIN lock and AES-256 encrypted backups",
+      "PDF and Excel statement exports"
+    ],
+    "stack": [
+      "Android",
+      "Offline-first",
+      "AES-256"
+    ],
+    "role": "Designed, built and published independently."
   },
   {
     "id": "mercoro",
@@ -82,7 +168,15 @@
     "company": "Personal Project",
     "title": "Mercoro — Shop Billing & Stock",
     "description": "Complete offline-first POS billing, inventory management, party credit ledger, and item lending app built for retail shops, wholesalers, and service businesses. Supports barcode/QR scanning, GST/VAT tax-inclusive and exclusive invoicing in A4, A5, and 58mm/80mm thermal formats, Weighted Average Cost (WAC) stock tracking, customer/supplier ledgers, P&L analytics, 22 languages (including RTL), SQLCipher local encryption, and AES-256-GCM portable backups.",
-    "tags": ["Android", "Offline POS", "Inventory & Stock", "GST/VAT Invoicing", "Thermal Printing", "SQLCipher", "Offline-First"],
+    "tags": [
+      "Android",
+      "Offline POS",
+      "Inventory & Stock",
+      "GST/VAT Invoicing",
+      "Thermal Printing",
+      "SQLCipher",
+      "Offline-First"
+    ],
     "color": "#f97316",
     "wide": true,
     "links": [
@@ -90,7 +184,24 @@
         "label": "Play Store",
         "href": "https://play.google.com/store/apps/details?id=com.mercoro.businessbilling"
       }
-    ]
+    ],
+    "platform": "Android",
+    "problem": "Small shops need billing, stock and credit ledgers that keep working when the internet does not.",
+    "highlights": [
+      "Barcode and QR scanning at the counter",
+      "GST/VAT invoices in A4, A5 and 58/80mm thermal formats",
+      "Weighted Average Cost stock tracking with P&L analytics",
+      "Customer and supplier ledgers, plus item lending",
+      "22 languages including right-to-left",
+      "SQLCipher database encryption and AES-256-GCM backups"
+    ],
+    "stack": [
+      "Android",
+      "SQLCipher",
+      "Thermal printing",
+      "Offline-first"
+    ],
+    "role": "Designed, built and published independently."
   },
   {
     "id": "grafterr-pos",
@@ -99,7 +210,12 @@
     "company": "Fininfocom / Grafterr",
     "title": "Grafterr POS",
     "description": "All-in-one Flutter point-of-sale product built for hospitality businesses, helping teams take orders faster, accept payments smoothly, and manage day-to-day operations from a single app experience.",
-    "tags": ["Flutter", "POS", "Hospitality", "Cross-Platform"],
+    "tags": [
+      "Flutter",
+      "POS",
+      "Hospitality",
+      "Cross-Platform"
+    ],
     "color": "#f59e0b",
     "wide": true,
     "links": [
@@ -120,7 +236,13 @@
     "company": "Fininfocom / Grafterr",
     "title": "Driver App — Grafterr",
     "description": "Streamlined delivery driver application that optimizes order dispatch, route navigation, and live order tracking to help drivers fulfill customer deliveries faster and more efficiently.",
-    "tags": ["Flutter", "Delivery", "Live Tracking", "Logistics", "Cross-Platform"],
+    "tags": [
+      "Flutter",
+      "Delivery",
+      "Live Tracking",
+      "Logistics",
+      "Cross-Platform"
+    ],
     "color": "#3b82f6",
     "wide": true,
     "links": [
@@ -141,12 +263,17 @@
     "company": "Fininfocom / Grafterr",
     "title": "Operator — Grafterr",
     "description": "Restaurant operations app for table orders, payments, split bills, reservations, delivery flows, offers, and service coordination across busy hospitality environments.",
-    "tags": ["POS", "Tablet", "Hospitality", "Operations"],
+    "tags": [
+      "POS",
+      "Tablet",
+      "Hospitality",
+      "Operations"
+    ],
     "color": "#f59e0b",
     "wide": false,
     "links": [
       {
-        "label": "View App",
+        "label": "Play Store",
         "href": "https://play.google.com/store/apps/details?id=com.eposhybrid.beta.operator"
       }
     ]
@@ -158,12 +285,17 @@
     "company": "Fininfocom / Grafterr",
     "title": "Self Checkout — Grafterr",
     "description": "Self-service kiosk flow that helps customers place and collect orders more quickly while reducing friction and queues at the counter.",
-    "tags": ["Kiosk", "Self-Service", "Tablet", "UX Efficiency"],
+    "tags": [
+      "Kiosk",
+      "Self-Service",
+      "Tablet",
+      "UX Efficiency"
+    ],
     "color": "#6366f1",
     "wide": false,
     "links": [
       {
-        "label": "View App",
+        "label": "Play Store",
         "href": "https://play.google.com/store/apps/details?id=com.eposhybrid.selfcheckout"
       }
     ]
@@ -175,12 +307,16 @@
     "company": "Fininfocom / Grafterr",
     "title": "Collection App — Grafterr",
     "description": "Large-screen order status display showing cooking and ready-to-pick-up stages while also allowing advertising alongside operational information.",
-    "tags": ["Order Status", "Large Screen", "Customer Display"],
+    "tags": [
+      "Order Status",
+      "Large Screen",
+      "Customer Display"
+    ],
     "color": "#06b6d4",
     "wide": false,
     "links": [
       {
-        "label": "View App",
+        "label": "Play Store",
         "href": "https://play.google.com/store/apps/details?id=com.grafterr.collectionapp"
       }
     ]
@@ -192,12 +328,17 @@
     "company": "Fininfocom / Grafterr",
     "title": "Kitchen Display — Grafterr",
     "description": "Kitchen-facing workflow app designed to help chefs optimize preparation flow and deliver smoother dining operations.",
-    "tags": ["KDS", "Kitchen Ops", "Tablet", "Workflow"],
+    "tags": [
+      "KDS",
+      "Kitchen Ops",
+      "Tablet",
+      "Workflow"
+    ],
     "color": "#14b8a6",
     "wide": false,
     "links": [
       {
-        "label": "View App",
+        "label": "Play Store",
         "href": "https://play.google.com/store/apps/details?id=com.eposhybrid.kitchendisplay"
       }
     ]
