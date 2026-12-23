@@ -47,8 +47,8 @@ export const socials = [
   { label: "YouTube", handle: "@JASHGARACH", href: "https://www.youtube.com/@JASHGARACH" },
   {
     label: "Instagram",
-    handle: "@jashgarach.ai",
-    href: "https://www.instagram.com/jashgarach.ai/",
+    handle: "@jashgarach.drives",
+    href: "https://www.instagram.com/jashgarach.drives/",
   },
 ] as const;
 
@@ -223,13 +223,13 @@ export const practice = {
 
 export const creator = {
   line: "Software engineer by day. On the road by weekend.",
-  body: "Away from the editor I make short-form content. On Instagram it is technology: AI, gadgets, apps and the developer tools I'm trying. On YouTube it is driving, road trips and travel across India.",
+  body: "Away from the editor I make videos about drives, travel and road trips across India, for YouTube and Instagram.",
   channels: [
     {
       label: "Instagram",
-      handle: "@jashgarach.ai",
-      about: "Tech, AI, gadgets and developer tools",
-      href: "https://www.instagram.com/jashgarach.ai/",
+      handle: "@jashgarach.drives",
+      about: "Drives, travel and road trip reels",
+      href: "https://www.instagram.com/jashgarach.drives/",
     },
     {
       label: "YouTube",
