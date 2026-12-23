@@ -1,4 +1,5 @@
 import { Icon } from "@/components/ui/Icon";
+import { Logo } from "@/components/site/Logo";
 import { Portrait } from "@/components/site/Portrait";
 import { asset, facts, profile, socials } from "@/lib/site";
 
@@ -17,13 +18,18 @@ export function Hero() {
         </div>
 
         <figure className="w-28 sm:w-36 md:col-span-4 md:col-start-9 md:row-start-1 md:w-full md:max-w-[21rem] md:justify-self-end md:pt-3">
-          <Portrait
-            variant="headshot"
-            priority
-            sizes="(min-width: 1216px) 336px, (min-width: 768px) 30vw, 144px"
-            alt="Portrait of Jash Garach"
-            className="aspect-square h-auto w-full rounded-full bg-surface object-cover ring-1 ring-border ring-offset-4 ring-offset-background md:ring-offset-[6px]"
-          />
+          {/* The logo sits on the rim of the portrait, centered on the circle's
+              lower-right edge, with a background ring to lift it off the photo. */}
+          <div className="relative">
+            <Portrait
+              variant="headshot"
+              priority
+              sizes="(min-width: 1216px) 336px, (min-width: 768px) 30vw, 144px"
+              alt="Portrait of Jash Garach"
+              className="aspect-square h-auto w-full rounded-full bg-surface object-cover ring-1 ring-border ring-offset-4 ring-offset-background md:ring-offset-[6px]"
+            />
+            <Logo className="absolute bottom-[3.5%] right-[3.5%] w-[22%] rounded-[22%] ring-[3px] ring-background md:ring-4" />
+          </div>
           <figcaption className="mt-7 hidden text-center md:block">
             <span className="block text-lg font-medium leading-snug">{profile.name}</span>
             {/* Stacked on narrow columns so the designation never breaks mid-phrase. */}

@@ -22,14 +22,16 @@ const MUTED = "#5c5f66";
 // ── Logo mark: the Fraunces J with the accent full stop ───────────────────
 // The J is the site's display face (Fraunces, weight 600, optical size 36)
 // converted to an outline, so the mark renders the same on every device
-// instead of depending on an installed font.
-const J =
-  "M35.13 44.37Q35.13 47.81 32.04 49.9Q28.96 52 23.73 52Q18.81 52 16.11 50.07Q13.41 48.14 13.41 44.93Q13.41 42.94 14.5 41.7Q15.59 40.46 17.49 40.46Q19.09 40.46 20.09 41.57Q21.1 42.69 21.1 44.7L21.1 46.72Q21.1 48.14 21.81 48.95Q22.53 49.76 24.18 49.76Q25.85 49.76 26.94 48.84Q28.03 47.92 28.03 46.16Q28.03 44.79 27.42 43.59Q26.8 42.38 25.99 41.04Q25.18 39.7 24.57 37.95Q23.95 36.21 23.95 33.77L23.95 16.33Q23.95 15.72 23.63 15.31Q23.31 14.91 22.64 14.8L20.63 14.46Q19.98 14.32 19.7 14.01Q19.42 13.71 19.42 13.17Q19.42 12.61 19.8 12.31Q20.18 12 20.93 12L35.08 12Q35.86 12 36.22 12.31Q36.59 12.61 36.59 13.15Q36.59 14.1 35.47 14.43L33.85 14.8Q33.2 14.99 32.85 15.35Q32.51 15.72 32.51 16.3L32.51 33.27Q32.51 35.28 32.9 36.71Q33.29 38.14 33.81 39.31Q34.32 40.48 34.73 41.67Q35.13 42.86 35.13 44.37Z";
+// instead of depending on an installed font. The geometry lives in
+// lib/logo-mark.json, which components/site/Logo.tsx draws from as well.
+const mark = JSON.parse(fs.readFileSync(path.join(root, "lib/logo-mark.json"), "utf8"));
+const J = mark.j;
+const DOT = `cx="${mark.dot.cx}" cy="${mark.dot.cy}" r="${mark.dot.r}"`;
 
 const icon = (radius) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <rect width="64" height="64" rx="${radius}" fill="${INK}"/>
   <path d="${J}" fill="${PAPER}"/>
-  <circle cx="45.34" cy="46.75" r="5.25" fill="${ACCENT}"/>
+  <circle ${DOT} fill="${ACCENT}"/>
 </svg>`;
 
 // The SVG favicon flips to a paper tile when the browser is in dark mode, so
@@ -43,7 +45,7 @@ const adaptiveIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64
   </style>
   <rect class="tile" width="64" height="64" rx="14"/>
   <path class="j" d="${J}"/>
-  <circle class="dot" cx="45.34" cy="46.75" r="5.25"/>
+  <circle class="dot" ${DOT}/>
 </svg>
 `;
 
