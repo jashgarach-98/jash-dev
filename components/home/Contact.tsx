@@ -8,7 +8,7 @@ export function Contact() {
       <div className="page grid gap-x-8 gap-y-12 md:grid-cols-12">
         <div className="md:col-span-6">
           <p className="label">
-            <span className="text-accent">07</span>
+            <span className="text-accent">08</span>
             <span aria-hidden="true"> — </span>
             Contact
           </p>
@@ -16,8 +16,8 @@ export function Contact() {
             Have a role or a project in mind?
           </h2>
           <p className="lead mt-6 max-w-[44ch]">
-            I&apos;m open to conversations about Android and Flutter roles, mobile architecture and
-            interesting product work. A short note is enough to start.
+            I&apos;m open to conversations about product management, Android and Flutter roles, and
+            mobile products worth building. A short note is enough to start.
           </p>
 
           <dl className="mt-10 border-t border-border">

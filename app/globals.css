@@ -225,6 +225,8 @@
 @media print {
   :root,
   .dark {
+    /* Otherwise the page margins print black when the dark theme is on. */
+    color-scheme: light;
     --c-background: 255 255 255;
     --c-surface: 255 255 255;
     --c-foreground: 0 0 0;

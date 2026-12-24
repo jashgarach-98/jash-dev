@@ -108,7 +108,7 @@ export function Work() {
           title="Apps in production, on real devices, in real hands."
         >
           {products.length} independent products I designed and shipped myself, and the{" "}
-          {suite.length}-app hospitality suite I work on at Grafterr. Every one is live on Google
+          {suite.length}-app hospitality suite I manage at Grafterr. Every one is live on Google
           Play or the App Store.
         </SectionHeading>
 
@@ -129,8 +129,8 @@ export function Work() {
               <p className="h3 max-w-[26ch]">A hospitality suite that runs the whole restaurant floor.</p>
               <p className="mt-4 max-w-[62ch] text-muted">
                 Commercial point-of-sale, tablet, kiosk and kitchen apps built for hospitality
-                businesses. I contribute as an Android and Flutter developer on the product team —
-                building features, debugging across devices and keeping releases dependable.
+                businesses. I manage the suite end to end as Product Manager, from roadmap and
+                requirements to release, and still contribute as an Android and Flutter developer.
               </p>
             </div>
           </div>

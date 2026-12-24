@@ -3,7 +3,7 @@ import { Icon } from "@/components/ui/Icon";
 import { getProjectsByCategory, splitTitle } from "@/lib/projects";
 import { about, asset, experience, ogImage, profile, siteUrl, skills, socials } from "@/lib/site";
 
-const description = `Résumé of ${profile.name} — ${profile.role}, ${profile.focus}. 5+ years building Android and Flutter applications.`;
+const description = `Résumé of ${profile.name} — ${profile.role}, ${profile.focus}. 5+ years in mobile, from Android and Flutter engineering to end-to-end product management.`;
 
 export const metadata: Metadata = {
   title: "Résumé",
@@ -65,10 +65,10 @@ export default function ResumePage() {
         <section className="mt-9 print:mt-6">
           <Heading>Profile</Heading>
           <p className="mt-3 max-w-[70ch]">
-            Software engineer with 5+ years of experience building Android and Flutter
-            applications. Currently developing point-of-sale, kiosk and kitchen apps for the
-            hospitality industry at {profile.employer}; previously led an Android team at Grow
-            Solutions. Independently designs, builds and publishes offline-first Android apps on
+            Product manager and software engineer with 5+ years in mobile. Currently managing
+            point-of-sale, kiosk and kitchen products for the hospitality industry end to end at{" "}
+            {profile.employer}, alongside hands-on Android and Flutter development; previously led
+            an Android team at Grow Solutions. Independently designs, builds and publishes offline-first Android apps on
             Google Play.
           </p>
         </section>

@@ -88,14 +88,14 @@ const photoW = 504; // 4:5 at full height
 const text = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
   <rect width="${W}" height="${H}" fill="${PAPER}"/>
   <text x="72" y="112" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="26" font-weight="500" fill="${INK}">Jash Garach</text>
-  <text x="72" y="148" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24" fill="${MUTED}">Software Engineer · Android &amp; Flutter</text>
+  <text x="72" y="148" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24" fill="${MUTED}">Product Manager &amp; Software Engineer</text>
   <g font-family="Georgia, 'Times New Roman', serif" font-size="62" fill="${INK}" letter-spacing="-1.2">
-    <text x="72" y="290">Android and Flutter</text>
-    <text x="72" y="364">apps that stay fast,</text>
-    <text x="72" y="438">clear and dependable.</text>
+    <text x="72" y="290">I take mobile products</text>
+    <text x="72" y="364">from first idea</text>
+    <text x="72" y="438">to live release.</text>
   </g>
   <rect x="72" y="514" width="40" height="2" fill="${ACCENT_DEEP}"/>
-  <text x="72" y="560" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" fill="${MUTED}">5+ years in mobile · Hyderabad, India</text>
+  <text x="72" y="560" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" fill="${MUTED}">Android &amp; Flutter · Hyderabad, India</text>
 </svg>`;
 
 const manifest = JSON.parse(fs.readFileSync(path.join(root, "lib/portrait-manifest.json"), "utf8"));

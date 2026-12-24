@@ -4,6 +4,7 @@ import { Creator } from "@/components/home/Creator";
 import { Experience } from "@/components/home/Experience";
 import { Hero } from "@/components/home/Hero";
 import { Practice } from "@/components/home/Practice";
+import { Product } from "@/components/home/Product";
 import { Skills } from "@/components/home/Skills";
 import { Work } from "@/components/home/Work";
 import manifest from "@/lib/portrait-manifest.json";
@@ -15,12 +16,21 @@ const personJsonLd = {
   name: profile.name,
   url: `${siteUrl}/`,
   image: `${siteUrl}/assets/portrait/square-${Math.max(...manifest.square.widths)}.jpg`,
-  jobTitle: "Software Engineer — Android & Flutter",
+  jobTitle: profile.role,
   description: profile.description,
   email: `mailto:${profile.email}`,
   worksFor: { "@type": "Organization", name: "Fin Infocom × Grafterr" },
   address: { "@type": "PostalAddress", addressLocality: "Hyderabad", addressCountry: "IN" },
-  knowsAbout: ["Android", "Flutter", "Kotlin", "Java", "Dart", "Jetpack Compose", "Mobile architecture"],
+  knowsAbout: [
+    "Product management",
+    "Android",
+    "Flutter",
+    "Kotlin",
+    "Java",
+    "Dart",
+    "Jetpack Compose",
+    "Mobile architecture",
+  ],
   sameAs: socials.map((social) => social.href),
 };
 
@@ -33,6 +43,7 @@ export default function HomePage() {
       />
       <Hero />
       <Work />
+      <Product />
       <About />
       <Skills />
       <Experience />

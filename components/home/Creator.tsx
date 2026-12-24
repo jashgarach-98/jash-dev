@@ -6,7 +6,7 @@ export function Creator() {
     <section id="creator" aria-labelledby="creator-title" className="section">
       <div className="page grid gap-x-8 gap-y-8 md:grid-cols-12">
         <p className="label md:col-span-3 md:pt-3">
-          <span className="text-accent">06</span>
+          <span className="text-accent">07</span>
           <span aria-hidden="true"> — </span>
           Beyond work
         </p>

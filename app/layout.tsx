@@ -33,6 +33,8 @@ export const metadata: Metadata = {
   description: profile.description,
   keywords: [
     "Jash Garach",
+    "Product Manager",
+    "Mobile Product Manager",
     "Software Engineer",
     "Android Developer",
     "Flutter Developer",

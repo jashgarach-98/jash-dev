@@ -23,17 +23,17 @@ export const ogImage = { url: "/assets/og.jpg", width: 1200, height: 630 } as co
 
 export const profile = {
   name: "Jash Garach",
-  role: "Software Engineer",
+  role: "Product Manager & Software Engineer",
   focus: "Android & Flutter",
   location: "Hyderabad, India",
   employer: "Fin Infocom × Grafterr",
   since: 2021,
   email: "garach.jash1@gmail.com",
-  headline: "Android and Flutter apps that stay fast, clear and dependable in the real world.",
+  headline: "I take mobile products from first idea to live release.",
   intro:
-    "I'm Jash, a software engineer with 5+ years in mobile. I work on point-of-sale, kiosk and kitchen apps that restaurants run their day on, and I design, build and publish my own Android apps on the side.",
+    "I'm Jash, a product manager who also writes the code. I look after the point-of-sale, kiosk and kitchen apps that restaurants run their day on, end to end, with 5+ years of Android and Flutter engineering behind every decision. On the side I design, build and publish my own apps.",
   description:
-    "Jash Garach is a software engineer with 5+ years of experience building Android and Flutter applications — from restaurant point-of-sale and kiosk systems to independently published offline-first apps.",
+    "Jash Garach is a product manager and software engineer with 5+ years in mobile, managing restaurant point-of-sale, kiosk and kitchen products end to end and publishing independent Android and Flutter apps.",
   resume: "/assets/Jash-Garach-Resume.pdf",
 } as const;
 
@@ -54,6 +54,7 @@ export const socials = [
 
 export const nav = [
   { id: "work", label: "Work" },
+  { id: "product", label: "Product" },
   { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
   { id: "practice", label: "AI practice" },
@@ -63,7 +64,7 @@ export const nav = [
 export const facts = [
   { label: "Experience", value: "5+ years", note: "in mobile, since 2021" },
   { label: "Platforms", value: "Android · Flutter", note: "Kotlin, Java, Dart" },
-  { label: "Currently", value: "Fin Infocom × Grafterr", note: "Android / Flutter Developer" },
+  { label: "Currently", value: "Fin Infocom × Grafterr", note: "Product Manager & Developer" },
   { label: "Based in", value: "Hyderabad", note: "India" },
 ] as const;
 
@@ -71,7 +72,8 @@ export const about = {
   title: "I enjoy turning complexity into clarity.",
   paragraphs: [
     "I started as an Android developer in Surat in 2021, writing Kotlin and Java for consumer apps — messaging and custom keyboard products among them. Two years in I was leading the Android team: planning features, reviewing code and mentoring junior developers while still shipping my own share of the work.",
-    "In 2024 I moved to Hyderabad to join Fin Infocom × Grafterr, where the apps run restaurants. Point-of-sale, self-checkout kiosks, kitchen displays and delivery tools get used under pressure, on shared hardware, with printers and payment terminals attached. That work pulled me into Flutter alongside native Android, and it is where I spend my days now.",
+    "In 2024 I moved to Hyderabad to join Fin Infocom × Grafterr, where the apps run restaurants. Point-of-sale, self-checkout kiosks, kitchen displays and delivery tools get used under pressure, on shared hardware, with printers and payment terminals attached. That work pulled me into Flutter alongside native Android.",
+    "Today I am also the product manager for that suite, responsible for each app from the first conversation about a problem through to release and what we learn afterwards. Having built these apps myself, I know what a request really costs, and I can talk it through with a restaurant team and an engineering team in the same afternoon.",
     "Outside of work I build my own apps and publish them on Google Play: a photo gallery with an encrypted vault, a notes app, a budget and EMI tracker, a billing and stock tool for small shops. They are where I try architecture ideas end to end, and they keep me honest about what it takes to maintain something after launch.",
   ],
   principles: [
@@ -92,7 +94,52 @@ export const about = {
   education: "B.Tech (CE)",
 } as const;
 
+/** End-to-end product ownership, in the order the work actually happens. */
+export const product = {
+  title: "One owner, from the first question to the live release.",
+  lead: "As Product Manager at Fin Infocom × Grafterr I handle the hospitality suite end to end. I come to it from engineering, so scope, trade-offs and timelines are grounded in how the apps are really built.",
+  stages: [
+    {
+      title: "Discover",
+      body: "Start with the problem: how a counter, a kitchen or a driver works today, and where the current flow slows them down.",
+    },
+    {
+      title: "Define",
+      body: "Turn that into a clear scope, with user stories, acceptance criteria and the edge cases written down before anyone opens an editor.",
+    },
+    {
+      title: "Prioritize",
+      body: "Keep one roadmap and one backlog across the apps, weighing user value against effort, and say plainly what is not being done yet.",
+    },
+    {
+      title: "Build",
+      body: "Stay close to design, engineering and QA through delivery. I can read the code, so questions get answered quickly and trade-offs are honest.",
+    },
+    {
+      title: "Launch",
+      body: "Check the release against its acceptance criteria on real devices, then see it through the stores with notes people can understand.",
+    },
+    {
+      title: "Learn",
+      body: "Listen to feedback, crashes and support questions after launch, and feed what they show back into the next round of priorities.",
+    },
+  ],
+} as const;
+
 export const skills = [
+  {
+    group: "Product management",
+    note: "Taking a product from a problem worth solving to a release people rely on.",
+    items: [
+      "Product discovery",
+      "Roadmapping",
+      "Backlog prioritization",
+      "User stories & acceptance criteria",
+      "Release planning",
+      "Stakeholder communication",
+      "Acceptance testing",
+    ],
+  },
   {
     group: "Mobile development",
     note: "Native Android and cross-platform Flutter, for phones, tablets, foldables and kiosks.",
@@ -152,6 +199,15 @@ export const experience = [
       "Hospitality technology: point-of-sale, self-checkout, kitchen display, order-status and delivery apps used by restaurant teams.",
     stack: ["Flutter", "Dart", "Kotlin", "Android", "POS & kiosk hardware"],
     roles: [
+      {
+        title: "Product Manager",
+        period: "Current",
+        points: [
+          "Manage the hospitality product suite end to end, from discovery and scope through delivery, release and follow-up.",
+          "Own the roadmap and backlog, turning restaurant needs into clear requirements and priorities.",
+          "Connect stakeholders, design, engineering and QA, using hands-on Android and Flutter experience to keep scope realistic.",
+        ],
+      },
       {
         title: "Android / Flutter Developer",
         period: "Jan 2026 — Present",
@@ -222,7 +278,7 @@ export const practice = {
 } as const;
 
 export const creator = {
-  line: "Software engineer by day. On the road by weekend.",
+  line: "Products by day. On the road by weekend.",
   body: "Away from the editor I make videos about drives, travel and road trips across India, for YouTube and Instagram.",
   channels: [
     {

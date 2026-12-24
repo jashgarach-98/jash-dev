@@ -6,7 +6,7 @@ export function About() {
   return (
     <section id="about" aria-labelledby="about-title" className="section">
       <div className="page">
-        <SectionHeading id="about-title" index="02" label="About" title={about.title} />
+        <SectionHeading id="about-title" index="03" label="About" title={about.title} />
 
         <div className="mt-12 grid gap-x-8 gap-y-10 md:mt-16 md:grid-cols-12">
           <aside className="reveal md:col-span-3">

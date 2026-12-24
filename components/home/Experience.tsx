@@ -10,12 +10,12 @@ export function Experience() {
       <div className="page">
         <SectionHeading
           id="experience-title"
-          index="04"
+          index="05"
           label="Experience"
-          title="From Android implementation to team lead to Flutter delivery."
+          title="From Android developer to team lead to product manager."
         >
           5+ years across two companies and two cities, growing from core Android work into team
-          leadership and cross-platform development.
+          leadership, cross-platform development and product management.
         </SectionHeading>
 
         <div className="mt-12 md:mt-16">

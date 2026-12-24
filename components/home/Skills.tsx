@@ -7,9 +7,9 @@ export function Skills() {
       <div className="page">
         <SectionHeading
           id="skills-title"
-          index="03"
-          label="Technical skills"
-          title="The stack I reach for, and what each part is for."
+          index="04"
+          label="Skills"
+          title="The toolkit I reach for, and what each part is for."
         />
 
         <dl className="mt-12 md:mt-16">

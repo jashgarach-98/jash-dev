@@ -1,4 +1,5 @@
 import { Icon } from "@/components/ui/Icon";
+import { Designation } from "@/components/site/Designation";
 import { Logo } from "@/components/site/Logo";
 import { Portrait } from "@/components/site/Portrait";
 import { asset, facts, profile, socials } from "@/lib/site";
@@ -12,9 +13,7 @@ export function Hero() {
       <div className="grid grid-cols-[1fr_auto] items-center gap-x-5 gap-y-8 md:grid-cols-12 md:items-start md:gap-x-8">
         <div className="md:hidden">
           <p className="text-lg font-medium leading-snug">{profile.name}</p>
-          <p className="mt-0.5 text-muted">
-            {profile.role} <span aria-hidden="true">·</span> {profile.focus}
-          </p>
+          <Designation className="mt-0.5" />
         </div>
 
         <figure className="w-28 sm:w-36 md:col-span-4 md:col-start-9 md:row-start-1 md:w-full md:max-w-[21rem] md:justify-self-end md:pt-3">
@@ -32,12 +31,7 @@ export function Hero() {
           </div>
           <figcaption className="mt-7 hidden text-center md:block">
             <span className="block text-lg font-medium leading-snug">{profile.name}</span>
-            {/* Stacked on narrow columns so the designation never breaks mid-phrase. */}
-            <span className="mt-0.5 block text-muted">
-              <span className="block lg:inline">{profile.role}</span>
-              <span aria-hidden="true" className="hidden lg:inline"> · </span>
-              <span className="block lg:inline">{profile.focus}</span>
-            </span>
+            <Designation className="mt-0.5" />
             <span className="label mt-3 hidden lg:block">
               {profile.location} <span aria-hidden="true">·</span> {profile.employer}
             </span>

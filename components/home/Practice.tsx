@@ -5,7 +5,7 @@ export function Practice() {
   return (
     <section id="practice" aria-labelledby="practice-title" className="section">
       <div className="page">
-        <SectionHeading id="practice-title" index="05" label="AI & innovation" title={practice.title}>
+        <SectionHeading id="practice-title" index="06" label="AI & innovation" title={practice.title}>
           {practice.lead}
         </SectionHeading>
 
