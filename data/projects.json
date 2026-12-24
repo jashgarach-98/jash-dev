@@ -204,6 +204,45 @@
     "role": "Designed, built and published independently."
   },
   {
+    "id": "tuglets",
+    "kind": "Android Game",
+    "category": "personal",
+    "company": "Personal Project",
+    "title": "Tuglets — Tile Logic Puzzle",
+    "description": "Calm, offline logic puzzle game for Android about sliding arrow tiles off the board, with one twist: some tiles are tied together by a cord and only leave as a pair. Features boards from 4×4 up to 8×8, a daily puzzle shared by every player, streaks with a completion calendar, hints, light and dark mode, and phone and tablet layouts in both orientations — with no timer, no login, and no in-app purchases.",
+    "tags": [
+      "Android",
+      "Puzzle Game",
+      "Logic Puzzle",
+      "Daily Puzzle",
+      "Offline-First",
+      "Phone & Tablet"
+    ],
+    "color": "#84cc16",
+    "wide": true,
+    "links": [
+      {
+        "label": "Play Store",
+        "href": "https://play.google.com/store/apps/details?id=com.tuglets.puzzle"
+      }
+    ],
+    "platform": "Android",
+    "problem": "A logic puzzle you learn in seconds and play without a clock: slide arrow tiles off the board, where linked pairs only leave together and every board can be solved.",
+    "highlights": [
+      "Linked tiles: one simple rule that changes the whole puzzle",
+      "Boards that grow from a gentle 4×4 to a tricky 8×8",
+      "A new daily puzzle, the same board for everyone",
+      "Streaks and a calendar of the days you finished",
+      "Hints that show a move that works, and no timer",
+      "Plays fully offline, with no login or account"
+    ],
+    "stack": [
+      "Android",
+      "Offline-first"
+    ],
+    "role": "Designed, built and published independently."
+  },
+  {
     "id": "grafterr-pos",
     "kind": "Flutter App",
     "category": "fininfocom",
